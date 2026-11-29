@@ -43,6 +43,18 @@ body{position:relative;font-family:'Roboto Condensed',sans-serif}
 .pic:nth-child(1) .tag{left:110px;right:12px}   /* chừa 110px cho Reels */
 .pic:nth-child(2) .tag{left:12px;right:110px}
 .pic .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font:700 36px 'Roboto Condensed'}
+/* Chế độ danh sách (khi không có 2 ảnh): các dòng nhãn xanh, sáng dần theo lời nói */
+.list{position:absolute;left:0;top:888px;width:1080px;height:552px;display:none;flex-direction:column;justify-content:flex-start;gap:18px;padding:24px 125px 0;
+  background:radial-gradient(ellipse at 50% 0%,#14205a 0%,#070b24 55%,#000 100%)}
+.list:before{content:"";position:absolute;inset:0;opacity:.55;
+  background-image:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 30% 70%,#fff,transparent),radial-gradient(2px 2px at 55% 35%,#fff,transparent),radial-gradient(1.5px 1.5px at 78% 15%,#fff,transparent),radial-gradient(2px 2px at 88% 62%,#fff,transparent),radial-gradient(1.5px 1.5px at 45% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 80%,#fff,transparent),radial-gradient(2px 2px at 68% 80%,#fff,transparent)}
+.row{position:relative;display:flex;align-items:center;gap:18px;background:rgba(40,40,235,.78);border:4px solid transparent;border-radius:8px;
+  padding:12px 16px;min-height:128px}
+.row .ico{font:60px/1 'Noto Color Emoji';flex:none;width:70px;text-align:center}
+.row .txt{font:700 47px/1.12 'Roboto Condensed';color:#fff}
+.row .txt b{color:#ffeb1a;font-weight:800}
+.row.todo{opacity:.28;filter:grayscale(.6)}
+.row.on{border-color:#ffeb1a;box-shadow:0 0 28px rgba(255,235,26,.75);transform:scale(1.03)}
 </style></head>
 <body>
 <img id="speaker">
@@ -50,10 +62,11 @@ body{position:relative;font-family:'Roboto Condensed',sans-serif}
 <div class="pill"><span class="yt"></span><span id="clip"></span></div>
 <div class="head"><div id="h1"></div><div id="h2"></div></div>
 <div class="hook"><span class="qm" id="qL">⁉️</span><span class="word" id="word"></span><span class="qm" id="qR">⁉️</span></div>
-<div class="pics">
+<div class="pics" id="pics">
   <div class="pic"><img id="i1"><div class="tag" id="t1"></div></div>
   <div class="pic"><img id="i2"><div class="tag" id="t2"></div></div>
 </div>
+<div class="list" id="list"></div>
 <script>
 /* ======= SỬA NỘI DUNG Ở ĐÂY ======= */
 const CFG={
@@ -61,32 +74,49 @@ const CFG={
   h1:"SÂN VẬN ĐỘNG TRỐNG ĐỒNG",
   h2:"SÂN BAY LONG THÀNH",
   hook:"CHẮC XONG",                 // 1–2 từ, kiểu câu hỏi nghi vấn
+  step:0.18,                        // giây mỗi chữ nảy
+  // Kiểu A – 2 ảnh so sánh:
   pics:[{img:"img1.jpg",tag:"Dự kiến hoàn thành<br>8/2028"},
         {img:"img2.jpg",tag:"Dự kiến hoàn thành<br>24/12/2026"}],
-  step:0.18                         // giây mỗi chữ nảy
+  // Kiểu B – danh sách (bỏ trống pics, điền list). at = giây Sư Phụ bắt đầu nói ý đó; allOnAt = giây tất cả sáng lại.
+  list:null, allOnAt:null
 };
 /* ================================== */
 const p=new URLSearchParams(location.search);
-const t=+(p.get('t')||0);
 if(p.get('bg')) document.getElementById('speaker').src=p.get('bg');
-else{document.getElementById('speaker').classList.add('hide');document.getElementById('band').style.top='610px';
+else{document.getElementById('speaker').classList.add('hide');
   document.documentElement.style.background='transparent';document.body.style.background='transparent';}
 document.getElementById('clip').textContent=CFG.clip;
 document.getElementById('h1').textContent=CFG.h1;
 document.getElementById('h2').textContent=CFG.h2;
-CFG.pics.forEach((c,i)=>{const im=document.getElementById('i'+(i+1));const src=p.get('img'+(i+1))||c.img;
+// Tự thu nhỏ chữ hộp vàng để lọt vùng an toàn Reels (rộng tối đa 790px, giữa khung)
+document.fonts.ready.then(()=>document.querySelectorAll('.head div').forEach(d=>{let fs=parseFloat(getComputedStyle(d).fontSize);
+  d.style.display='inline-block';while(d.getBoundingClientRect().width>790&&fs>36){fs-=1;d.style.fontSize=fs+'px'}
+  if(d===document.getElementById('h1'))d.style.display='block';}));
+const rows=[];
+if(CFG.list){document.getElementById('pics').style.display='none';const L=document.getElementById('list');L.style.display='flex';
+  CFG.list.forEach(r=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span class="ico">${r.ico}</span><span class="txt">${r.txt}</span>`;L.appendChild(d);rows.push(d)});}
+else CFG.pics.forEach((c,i)=>{const im=document.getElementById('i'+(i+1));const src=p.get('img'+(i+1))||c.img;
   im.src=src;im.onerror=()=>{im.remove();const d=document.createElement('div');d.className='ph';d.textContent='Ảnh '+(i+1);
   document.querySelectorAll('.pic')[i].prepend(d)};document.getElementById('t'+(i+1)).innerHTML=c.tag;});
-// Chữ nảy: mỗi bước một chữ phóng to 1.28 rồi về lại (giống hiệu ứng CapCut "nhảy từng chữ")
 const w=document.getElementById('word');const letters=[];
 [...new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(CFG.hook.normalize('NFC'))].map(x=>x.segment).forEach(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;w.appendChild(s);if(ch!==' ')letters.push(s)});
-const n=letters.length, loop=n*CFG.step, tt=t%loop, k=Math.floor(tt/CFG.step), ph=(tt%CFG.step)/CFG.step;
-const pop=Math.sin(Math.PI*ph);                       // 0→1→0 trong một bước
-letters[k].style.transform=`translateY(${-8*pop}px) scale(${1+0.2*pop})`;
-// Dấu ⁉ hai bên nảy lệch nhau ở đầu và giữa vòng lặp
-const qp=x=>{const v=Math.max(0,Math.sin(Math.PI*Math.min(1,x/ (CFG.step*1.5))));return x<CFG.step*1.5?v:0};
-document.getElementById('qL').style.transform=`scale(${1+0.22*qp(tt)}) rotate(${-6*qp(tt)}deg)`;
-document.getElementById('qR').style.transform=`scale(${1+0.22*qp((tt+loop/2)%loop)}) rotate(${6*qp((tt+loop/2)%loop)}deg)`;
-window.LOOP=loop;
+const loop=letters.length*CFG.step;
+// Vẽ khung ở thời điểm t (giây)
+window.render=t=>{
+  // Chữ nảy: mỗi bước một chữ phóng to rồi về lại (giống hiệu ứng CapCut "nhảy từng chữ")
+  const tt=t%loop,k=Math.floor(tt/CFG.step),pop=Math.sin(Math.PI*(tt%CFG.step)/CFG.step);
+  letters.forEach((l,i)=>l.style.transform=i===k?`translateY(${-8*pop}px) scale(${1+0.2*pop})`:'');
+  // Dấu ⁉ hai bên nảy lệch nhau
+  const qp=x=>x<CFG.step*1.5?Math.sin(Math.PI*x/(CFG.step*1.5)):0;
+  document.getElementById('qL').style.transform=`scale(${1+0.22*qp(tt)}) rotate(${-6*qp(tt)}deg)`;
+  const r2=(tt+loop/2)%loop;document.getElementById('qR').style.transform=`scale(${1+0.22*qp(r2)}) rotate(${6*qp(r2)}deg)`;
+  // Danh sách: ý chưa nói thì mờ, ý đang nói sáng viền vàng
+  if(CFG.list){let cur=-1;CFG.list.forEach((r,i)=>{if(t>=r.at)cur=i});
+    const all=CFG.allOnAt!=null&&t>=CFG.allOnAt;
+    rows.forEach((d,i)=>d.className='row '+(all?'':i<cur?'done':i===cur?'on':'todo'));}
+};
+window.LOOP=loop;window.HAS_TIMELINE=!!CFG.list;
+render(+(p.get('t')||0));
 </script>
 </body></html>
