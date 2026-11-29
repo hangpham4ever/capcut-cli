@@ -1,9 +1,15 @@
 ---
 name: video-su-phu
-description: Làm video Facebook theo mẫu "Sư Phụ dạy" (trang Hang Pham) — khung 3:4 hai tầng, tựa đề neon, thẻ minh họa đánh số, phụ đề tiếng Việt, chừa vùng an toàn Facebook. Dùng khi người dùng gửi video (link Google Drive/Facebook) và muốn dựng theo phong cách Sư Phụ / Clip <số>.
+description: Làm video Facebook theo mẫu "Sư Phụ" (trang Hang Pham) — khung 3:4 hai tầng, chừa vùng an toàn Facebook. Hai mẫu: "Sư Phụ dạy" (tựa đề neon, thẻ đánh số, phụ đề) và "Tin nóng" (hộp vàng 2 chủ thể, câu giật tít ⁉ chữ nảy, 2 ảnh so sánh). Dùng khi người dùng gửi video (link Google Drive/Facebook) và muốn dựng theo phong cách Sư Phụ / Clip <số>.
 ---
 
-# Video "Sư Phụ dạy"
+# Video "Sư Phụ"
+
+**Chọn mẫu trước:**
+- Sư Phụ dạy một bài có nhiều điều/ý (danh sách, lời khuyên) → mẫu `video-templates/su-phu-6-dieu/` (hướng dẫn bên dưới).
+- Sư Phụ bàn chủ đề thời sự, công trình, sự kiện, so sánh 2 thứ → mẫu `video-templates/su-phu-tin-nong/` — đọc `HUONG-DAN.md` trong đó và làm theo (không phụ đề, không thẻ). Không rõ thì hỏi người dùng.
+
+## Mẫu "Sư Phụ dạy"
 
 Đọc và làm đúng theo `video-templates/su-phu-6-dieu/HUONG-DAN.md` (ở gốc repo). Mẫu thiết kế là `frame.html`, script dựng lớp chữ là `render-overlays.js` trong cùng thư mục. Xem `examples/` để biết khung đúng trông thế nào.
 

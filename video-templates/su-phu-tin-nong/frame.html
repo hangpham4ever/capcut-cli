@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Mẫu "Sư Phụ – Tin nóng" (học từ Clip 439, 07/11/2026). Khung 1080x1440 (3:4).
+     Tham số URL: t=<giây> (khung hình động của tựa đề), bg=<ảnh người nói> (chỉ để xem thử),
+     img1/img2=<ảnh minh họa>, nếu không có sẽ dùng ảnh trong mảng CFG. -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@800;900&family=Roboto+Condensed:wght@700;800;900&display=block&subset=vietnamese" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1440px;overflow:hidden;background:#000}
+body{position:relative;font-family:'Roboto Condensed',sans-serif}
+/* Tầng 1: video người nói, y 0–610 (ffmpeg đặt video vào đây) */
+#speaker{position:absolute;left:0;top:0;width:1080px;height:610px;object-fit:cover}
+#speaker.hide{display:none}
+/* Dải đen giữa + tầng ảnh */
+#band{position:absolute;left:0;top:610px;width:1080px;height:830px;background:#000}
+/* Nhãn Clip */
+.pill{position:absolute;top:68px;left:50%;transform:translateX(-50%);background:#e0101a;color:#fff;white-space:nowrap;
+  font:800 50px 'Be Vietnam Pro';padding:8px 48px 8px 12px;border-radius:60px;display:flex;align-items:center;gap:22px;
+  box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.yt{width:84px;height:84px;margin:-10px 0 -10px -14px;background:#fff;border-radius:50%;border:5px solid #e0101a;position:relative;box-shadow:0 0 0 4px #fff}
+.yt:before{content:"";position:absolute;left:15px;top:22px;width:44px;height:30px;background:#e0101a;border-radius:9px}
+.yt:after{content:"";position:absolute;left:32px;top:29px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+/* Hộp vàng tựa đề 2 dòng, đè lên mép dưới video */
+.head{position:absolute;left:70px;width:940px;top:455px;background:#ffeb1a;border-radius:6px;padding:14px 18px 16px;
+  box-shadow:0 6px 18px rgba(0,0,0,.55);text-align:center;z-index:3}
+.head div{font:800 57px/1.15 'Be Vietnam Pro';color:#111;letter-spacing:-1px;white-space:nowrap}
+.head div:first-child{border-bottom:4px solid #111;padding-bottom:4px;margin-bottom:6px}
+.head div:last-child{display:inline-block;border-bottom:4px solid #111}
+/* Câu hỏi giật tít: ⁉ CHẮC XONG ⁉ – từng chữ nảy lần lượt */
+.hook{position:absolute;left:0;width:1080px;top:690px;height:200px;display:flex;align-items:center;justify-content:center;gap:18px;z-index:4}
+.qm{font:130px/1 'Noto Color Emoji';
+  display:inline-block;transform-origin:50% 90%}
+.word{font:400 150px/1 'Anton';color:#e8101a;letter-spacing:1px;padding:0 6px;
+  -webkit-text-stroke:16px #fff;paint-order:stroke fill;
+  filter:drop-shadow(0 0 0 #ffd400) drop-shadow(7px 0 0 #ffd400) drop-shadow(-7px 0 0 #ffd400) drop-shadow(0 7px 0 #ffd400) drop-shadow(0 -7px 0 #ffd400) drop-shadow(0 7px 4px rgba(0,0,0,.8))}
+.word span{display:inline-block;transform-origin:50% 85%}
+/* Hai ảnh minh họa cạnh nhau, có nhãn xanh dương */
+.pics{position:absolute;left:0;top:888px;width:1080px;height:552px;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pic{position:relative;overflow:hidden;background:#222}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .tag{position:absolute;top:14px;background:rgba(40,40,235,.78);color:#fff;text-align:center;
+  font:700 50px/1.08 'Roboto Condensed';padding:6px 14px 8px;white-space:nowrap}
+.pic:nth-child(1) .tag{left:110px;right:12px}   /* chừa 110px cho Reels */
+.pic:nth-child(2) .tag{left:12px;right:110px}
+.pic .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;font:700 36px 'Roboto Condensed'}
+</style></head>
+<body>
+<img id="speaker">
+<div id="band"></div>
+<div class="pill"><span class="yt"></span><span id="clip"></span></div>
+<div class="head"><div id="h1"></div><div id="h2"></div></div>
+<div class="hook"><span class="qm" id="qL">⁉️</span><span class="word" id="word"></span><span class="qm" id="qR">⁉️</span></div>
+<div class="pics">
+  <div class="pic"><img id="i1"><div class="tag" id="t1"></div></div>
+  <div class="pic"><img id="i2"><div class="tag" id="t2"></div></div>
+</div>
+<script>
+/* ======= SỬA NỘI DUNG Ở ĐÂY ======= */
+const CFG={
+  clip:"Clip 439 || 07/11/2026",
+  h1:"SÂN VẬN ĐỘNG TRỐNG ĐỒNG",
+  h2:"SÂN BAY LONG THÀNH",
+  hook:"CHẮC XONG",                 // 1–2 từ, kiểu câu hỏi nghi vấn
+  pics:[{img:"img1.jpg",tag:"Dự kiến hoàn thành<br>8/2028"},
+        {img:"img2.jpg",tag:"Dự kiến hoàn thành<br>24/12/2026"}],
+  step:0.18                         // giây mỗi chữ nảy
+};
+/* ================================== */
+const p=new URLSearchParams(location.search);
+const t=+(p.get('t')||0);
+if(p.get('bg')) document.getElementById('speaker').src=p.get('bg');
+else{document.getElementById('speaker').classList.add('hide');document.getElementById('band').style.top='610px';
+  document.documentElement.style.background='transparent';document.body.style.background='transparent';}
+document.getElementById('clip').textContent=CFG.clip;
+document.getElementById('h1').textContent=CFG.h1;
+document.getElementById('h2').textContent=CFG.h2;
+CFG.pics.forEach((c,i)=>{const im=document.getElementById('i'+(i+1));const src=p.get('img'+(i+1))||c.img;
+  im.src=src;im.onerror=()=>{im.remove();const d=document.createElement('div');d.className='ph';d.textContent='Ảnh '+(i+1);
+  document.querySelectorAll('.pic')[i].prepend(d)};document.getElementById('t'+(i+1)).innerHTML=c.tag;});
+// Chữ nảy: mỗi bước một chữ phóng to 1.28 rồi về lại (giống hiệu ứng CapCut "nhảy từng chữ")
+const w=document.getElementById('word');const letters=[];
+[...new Intl.Segmenter('vi',{granularity:'grapheme'}).segment(CFG.hook.normalize('NFC'))].map(x=>x.segment).forEach(ch=>{const s=document.createElement('span');s.textContent=ch===' '?' ':ch;w.appendChild(s);if(ch!==' ')letters.push(s)});
+const n=letters.length, loop=n*CFG.step, tt=t%loop, k=Math.floor(tt/CFG.step), ph=(tt%CFG.step)/CFG.step;
+const pop=Math.sin(Math.PI*ph);                       // 0→1→0 trong một bước
+letters[k].style.transform=`translateY(${-8*pop}px) scale(${1+0.2*pop})`;
+// Dấu ⁉ hai bên nảy lệch nhau ở đầu và giữa vòng lặp
+const qp=x=>{const v=Math.max(0,Math.sin(Math.PI*Math.min(1,x/ (CFG.step*1.5))));return x<CFG.step*1.5?v:0};
+document.getElementById('qL').style.transform=`scale(${1+0.22*qp(tt)}) rotate(${-6*qp(tt)}deg)`;
+document.getElementById('qR').style.transform=`scale(${1+0.22*qp((tt+loop/2)%loop)}) rotate(${6*qp((tt+loop/2)%loop)}deg)`;
+window.LOOP=loop;
+</script>
+</body></html>
