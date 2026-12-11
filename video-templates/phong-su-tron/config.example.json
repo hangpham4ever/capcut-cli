@@ -1,0 +1,239 @@
+{
+ "src_dir": "src",
+ "voice": "Thục Đoan",
+ "music": "https://assets.mixkit.co/music/614/614.mp3",
+ "music_volume": 0.17,
+ "lead": 1.2,
+ "gap": 0.45,
+ "tail": 3.2,
+ "lines": [
+  "Chào đón bạn đến với Thiên Long Sơn.",
+  "Dù bạn đến tham quan, leo núi hay viếng núi, mỗi Chủ nhật nơi đây đều có bữa ăn miễn phí dành cho cộng đồng, đủ mọi sắc dân.",
+  "Thực đơn mỗi tuần một khác, phong phú và đa dạng.",
+  "Mỗi cuối tuần, nơi đây đón hơn năm trăm người, có khi lên đến cả ngàn người, từ sáng tinh mơ cho đến chiều tối muộn.",
+  "Nhưng đằng sau những món ăn ngon ấy, là những đôi tay miệt mài, lặng lẽ.",
+  "Là những con người với tấm lòng chân thành, không cần ai biết tên. Những chiến sĩ vô danh.",
+  "Người chủ núi, ngài Ngô Tuấn Kiệt, thân thiện và phóng khoáng. Lòng từ bi, lương thiện của ngài lan tỏa đến mọi người.",
+  "Ngài khuyên người tu niệm hãy ăn hiền ở lành, phụng sự cộng đồng bằng lòng từ bi, không vụ lợi.",
+  "Ngài không nhận của ai một xu nào. Tất cả đều từ tiền túi của ngài.",
+  "Người giàu thường đem tiền đi kinh doanh, vui chơi, du lịch. Còn ngài, lại đem cho cộng đồng.",
+  "Những người thiện nguyện hiểu và cảm động trước tấm lòng ấy, nên cùng nhau xắn tay góp sức.",
+  "Một bữa cơm không chỉ làm no lòng người đến núi, mà còn gieo vào tim mỗi người một hạt giống từ bi.",
+  "Xin cảm ơn ngài, và cảm ơn những chiến sĩ vô danh của Thiên Long Sơn. Hẹn gặp bạn vào Chủ nhật tới, trên núi Thiên."
+ ],
+ "shots": [
+  [
+   [
+    "IMG_3175.MOV",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_3169.MOV",
+    0
+   ],
+   [
+    "IMG_3170.MOV",
+    0.5
+   ]
+  ],
+  [
+   [
+    "IMG_2969.MOV",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2983.MOV",
+    0.3
+   ],
+   [
+    "IMG_2980.MOV",
+    0.3
+   ],
+   [
+    "TC_00195.MOV",
+    1
+   ]
+  ],
+  [
+   [
+    [
+     "split",
+     "att1.mp4",
+     3,
+     "IMG_2982.MOV",
+     0
+    ],
+    0
+   ]
+  ],
+  [
+   [
+    [
+     "split",
+     "att2.mp4",
+     3,
+     "IMG_2981.MOV",
+     0
+    ],
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2960.MOV",
+    0
+   ],
+   [
+    "IMG_2984.MOV",
+    1
+   ]
+  ],
+  [
+   [
+    "IMG_2984.MOV",
+    6
+   ],
+   [
+    "IMG_3170.MOV",
+    2
+   ]
+  ],
+  [
+   [
+    "IMG_2971.MOV",
+    0
+   ],
+   [
+    "IMG_2967.MOV",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2970.MOV",
+    0
+   ],
+   [
+    "IMG_2968.MOV",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2096.JPG",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2982.MOV",
+    1
+   ],
+   [
+    "IMG_2992.JPG",
+    0
+   ]
+  ],
+  [
+   [
+    "IMG_2993.JPG",
+    0
+   ],
+   [
+    "TC_00195.MOV",
+    4
+   ],
+   [
+    "IMG_3175.MOV",
+    0.5
+   ]
+  ]
+ ],
+ "overlay": {
+  "kicker": "THIÊN LONG SƠN",
+  "title": "NHỮNG CHIẾN SĨ<br>VÔ DANH",
+  "title_until_line": 2,
+  "counter": {
+   "line": 3,
+   "label": "NGƯỜI MỖI CUỐI TUẦN",
+   "steps": [
+    [
+     0.18,
+     0.38,
+     500
+    ],
+    [
+     0.5,
+     0.66,
+     1000
+    ]
+   ]
+  },
+  "split": {
+   "from_line": 4,
+   "to_line": 6,
+   "top": "SÁNG TINH MƠ",
+   "bottom": "CHỦ NHẬT",
+   "bands": [
+    "ĐẰNG SAU MỖI BỮA ĂN",
+    "NHỮNG CHIẾN SĨ VÔ DANH"
+   ]
+  },
+  "frame_kicker": "Chiến sĩ vô danh",
+  "name_card": {
+   "line": 6,
+   "top": "CHỦ NÚI THIÊN LONG SƠN",
+   "name": "Ngô Tuấn Kiệt",
+   "sub": "Thân thiện · Phóng khoáng · Từ bi"
+  },
+  "pops": {
+   "line": 8,
+   "a": "KHÔNG NHẬN<br><b>MỘT XU NÀO</b>",
+   "b": "TẤT CẢ TỪ<br><b>TIỀN TÚI CỦA NGÀI</b>"
+  },
+  "album": {
+   "line": 10,
+   "title": "Những người thiện nguyện",
+   "kicker": "THIÊN LONG SƠN",
+   "photos": [
+    {
+     "src": "IMG_2096.JPG",
+     "x": 500,
+     "y": 470,
+     "w": 440,
+     "h": 330,
+     "rot": 5
+    },
+    {
+     "src": "IMG_2095.JPG",
+     "x": 50,
+     "y": 560,
+     "w": 580,
+     "h": 430,
+     "rot": -7,
+     "cap": "Những đôi tay ❤",
+     "cap_left": true
+    },
+    {
+     "src": "IMG_2097.JPG",
+     "x": 430,
+     "y": 830,
+     "w": 560,
+     "h": 400,
+     "rot": 4,
+     "cap": "Xắn tay góp sức"
+    }
+   ]
+  },
+  "end": {
+   "a": "Xin cảm ơn ngài",
+   "b": "Ngô Tuấn Kiệt",
+   "c": "& những chiến sĩ vô danh",
+   "e": "Hẹn gặp bạn Chủ nhật tới, trên núi Thiên 🙏"
+  }
+ }
+}
