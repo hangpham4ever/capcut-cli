@@ -1,0 +1,27 @@
+{
+  "header": "LỜI SƯ PHỤ THIÊN TUẤN KIỆT",
+  "date": "Ngày 29 tháng 11 năm 2026",
+  "duration": 53.4,
+  "title": {"kicker": "NGHE TIẾNG SƯ PHỤ", "main": "TÂM BÌNH AN", "final_pop": 51.2},
+  "beats": [
+    {"start": 0.0, "tag": "01 · Âm thanh", "type": "icon_text", "icon": "sound", "icon_t": 0.6, "size": 118,
+     "extra_icons": [{"icon": "bolt", "t": 6.9}],
+     "lines": [[["Âm", 5.5], ["thanh", 5.7]], [["Sư", 6.0], ["phụ", 6.1]], [["có", 6.6], ["điển.", 6.9, "red"]]]},
+    {"start": 7.45, "tag": "02 · Phiền muộn", "type": "list", "heading": "NHỮNG ĐIỀU LÀM TÂM BẤT AN", "heading_t": 7.7,
+     "rows": [{"icon": "ghost", "text": "Ma quỷ", "t": 9.1}, {"icon": "unease", "text": "Bất an", "t": 9.9},
+              {"icon": "home", "text": "Chuyện chồng", "t": 11.4}, {"icon": "heartbreak", "text": "Con làm tổn thương", "t": 14.9}]},
+    {"start": 20.8, "tag": "03 · Buông bỏ", "type": "icon_text", "icon": "headphones", "icon_t": 20.95, "size": 112,
+     "lines": [[["Nghe", 21.2], ["tiếng", 21.4]], [["Sư", 21.6], ["phụ,", 21.7]], [["quên", 22.3, "red"], ["hết", 22.7, "red"]], [["sự", 22.9], ["đời.", 23.1]]]},
+    {"start": 24.3, "tag": "04 · Giấc ngủ", "type": "icon_text", "icon": "moon", "icon_t": 24.5, "size": 104,
+     "lines": [[["Thôi", 26.3], ["mấy", 26.6], ["con", 26.9]], [["ngủ", 27.1, "red"], ["ngon,", 27.4, "red"]], [["ngáy", 27.9]], [["khò", 28.1], ["khò.", 28.4]]]},
+    {"start": 29.2, "tag": "05 · Điện thoại", "type": "flow", "size": 92,
+     "nodes": [{"icon": "master", "label": "Sư phụ", "t": 29.5}, {"icon": "phone", "label": "Điện thoại", "t": 30.7}, {"icon": "ear", "label": "Mấy con", "t": 31.6}],
+     "arrows_t": [30.4, 31.3],
+     "lines": [[["Vẫn", 34.1], ["là", 34.3], ["âm", 34.6, "red"], ["thanh", 34.8, "red"], ["đó.", 35.1, "red"]]]},
+    {"start": 35.4, "tag": "06 · Trừ tà", "type": "icon_text", "icon": "shield", "icon_t": 35.6, "size": 118,
+     "lines": [[["Để", 37.9], ["trừ", 38.6, "red"], ["khử", 39.8, "red"]], [["cái", 41.0], ["tà,", 41.2]], [["cái", 41.7], ["ma.", 41.9]]]},
+    {"start": 42.6, "tag": "07 · Bình an", "type": "before_after", "icon": "lotus", "icon_t": 43.0, "size": 88,
+     "before": {"label": "TÂM BẤT AN", "t": 46.2}, "arrow_t": 48.3, "after": {"label": "BÌNH AN", "t": 51.2},
+     "lines": [[["Nghe", 48.9], ["tiếng", 49.7]], [["Sư", 50.3], ["phụ", 50.5], ["sẽ", 50.7], ["được", 50.9]], [["bình", 51.2, "red"], ["an.", 51.4, "red"]]]}
+  ]
+}
